@@ -22,9 +22,9 @@ button:focus-visible{outline:3px solid #fff}button.s{background:linear-gradient(
 .g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0}.g.g6{grid-template-columns:repeat(6,1fr);gap:6px}
 .card{background:linear-gradient(#ffffff,#f1f5f9);color:#23150f;border:3.5px solid #23150f;border-radius:16px;padding:6px 4px;box-shadow:0 5px 0 #0005;font-size:12px}.card canvas{width:70px;height:70px}
 .coin{display:inline-flex;align-items:center;gap:6px;background:#23150f;border:2.5px solid #ffc528;border-radius:20px;padding:4px 14px;color:#ffc528;font:400 17px 'Lilita One',sans-serif;box-shadow:0 3px 0 #0005}
-.pad{position:absolute;display:none;grid-template-columns:1fr 1fr;gap:5px}.pad button{width:52px;height:52px;border-radius:50%;padding:0;margin:0;font-size:12px;opacity:.85;touch-action:none}
-#p0{right:8px;bottom:8px}#p1{right:8px;bottom:8px}
-#pz{position:absolute;right:6px;top:5px;display:none;padding:2px 10px;margin:0}
+.pad{position:absolute;display:none;grid-template-columns:1fr 1fr;gap:8px}.pad button{width:74px;height:74px;border-radius:50%;padding:0;margin:0;font-size:15px;opacity:.88;touch-action:none}
+#p0{right:12px;bottom:12px}#p1{right:12px;bottom:12px}
+#pz{position:absolute;right:8px;top:6px;display:none;padding:5px 14px;margin:0;font-size:16px}
 .bar{display:inline-block;width:72px;height:8px;background:#0006;border-radius:6px;overflow:hidden;vertical-align:middle;margin-left:6px}.bar i{display:block;height:100%;background:#ffc528;border-radius:6px}
 </style></head><body><div id="w"><canvas id="c" width="700" height="440"></canvas><div class="pad" id="p0"></div><div class="pad" id="p1"></div><button id="pz" aria-label="Pausar">II</button><button id="sk" class="s" style="position:absolute;left:5px;top:3px;display:none;margin:0;padding:2px 8px">Pular tutorial</button><div id="ui"></div></div>
 <script>
@@ -434,7 +434,7 @@ function screen(h){UI.innerHTML=h;UI.style.display='block';UI.scrollTop=0}
 const coins=()=>`<div class="coin">${S.coins} moedas</div>`,back='<button class="s" data-a="menu">Voltar</button>';
 function thumbs(){for(const c of UI.querySelectorAll('canvas[data-f]')){const x=c.getContext('2d');x.translate(100,120);food(x,+c.dataset.f,+c.dataset.s,62,'happy')}}
 const pic=(f,s)=>`<canvas width="200" height="200" data-f="${f}" data-s="${s}"></canvas>`;
-const APP_CODE=6,APP_VER='1.5',UPDATE_URL='https://arthurbwyt-dotcom.github.io/FomeDeBola/version.json';let updInfo=null;
+const APP_CODE=7,APP_VER='1.6',UPDATE_URL='https://arthurbwyt-dotcom.github.io/FomeDeBola/version.json';let updInfo=null;
 async function checkUpd(manual){
  if(!UPDATE_URL){if(manual)alert('Configure UPDATE_URL em web/index.html com o link do seu version.json para ativar atualizações online.');return}
  try{const r=await fetch(UPDATE_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
